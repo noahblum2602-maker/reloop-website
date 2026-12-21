@@ -8,10 +8,9 @@
 <meta name="description" content="Reloop: Spanngurte für Kofferraum und Gepäckträger, handgemacht in Nürnberg aus alten Fahrradschläuchen. 12,90 € pro Gurt.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format("woff2")}
 :root{color-scheme:light;
 --black:#0a0a0a;--white:#fff;--gray:#f4f4f2;--line:#e4e4e0;--mute:#5c5c58;
 --green:#1fa45a;--green-ink:#137a40;--green-soft:#e8f6ee;--todo:#ffe14d}
@@ -340,6 +339,7 @@ footer .logo img{height:44px}
       <div class="total" id="total" aria-live="polite">Summe: 12,90 €</div>
       <button class="btn" type="submit">Anfrage per Mail senden</button>
       <div id="out" role="status"></div>
+      <p style="font-size:13px;color:var(--mute);margin:0">Das Formular verschickt nichts selbst, es öffnet nur dein Mailprogramm. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
     </form>
   </div>
 </section>
@@ -350,8 +350,8 @@ footer .logo img{height:44px}
     <a class="logo" href="#top" aria-label="Reloop nach oben"><img src="assets/logo-white.png" alt="Reloop" width="93" height="44"></a>
     <div>Kleinunternehmer gem. § 19 UStG, daher keine Umsatzsteuer ausgewiesen.<br>Ein Studierendenprojekt im 5-Euro-Business der FAU Erlangen-Nürnberg.</div>
     <nav aria-label="Rechtliches">
-      <a href="#impressum">Impressum <span class="todo">[TODO]</span></a>
-      <a href="#datenschutz">Datenschutz <span class="todo">[TODO]</span></a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </nav>
   </div>
 </footer>
