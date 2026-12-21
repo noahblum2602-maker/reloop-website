@@ -281,8 +281,9 @@ footer .logo img{height:44px}
     <h2>Warum Reloop?</h2>
     <p>Kaputte Fahrradschläuche landen im Müll, obwohl das Gummi noch stabil und elastisch ist. Aus Platten wird Ordnung.</p>
     <div class="counters">
-      <div class="counter"><div class="big"><span class="todo">[TODO Zahl]</span></div>Bisher gerettete Schläuche</div>
-      <div class="counter"><div class="big"><span class="todo">[TODO kg]</span></div>Gummi vor dem Müll bewahrt</div>
+      <!-- Nur diese Zahl ändern, die kg rechnet die Seite selbst aus (Anzahl × 0,15 kg) -->
+      <div class="counter"><div class="big" id="tubes">32</div>Bisher gerettete Schläuche</div>
+      <div class="counter"><div class="big"><span id="kg">4,8</span> kg</div>Gummi vor dem Müll bewahrt</div>
     </div>
     <div class="points">
       <div><h3>Upcycling statt Neukauf</h3><p>Jeder Gurt rettet einen Schlauch vor der Tonne. Kein neues Gummi, kein neuer Kunststoff für den Gurt.</p></div>
@@ -379,6 +380,11 @@ footer .logo img{height:44px}
   // TODO: echte Adresse eintragen, z. B. "hallo@reloop.de"
   const EMAIL = "";
   const $ = id => document.getElementById(id);
+
+  // Gerettetes Gummi: Anzahl Schläuche × 0,15 kg
+  const KG_PRO_SCHLAUCH = 0.15;
+  const tubes = parseInt($("tubes").textContent, 10) || 0;
+  $("kg").textContent = (Math.round(tubes * KG_PRO_SCHLAUCH * 10) / 10).toLocaleString("de-DE");
   const eur = n => n.toFixed(2).replace(".", ",") + " €";
   const num = id => Math.max(0, parseInt($(id).value, 10) || 0);
   const sum = () => num("single") * 12.90 + num("sets") * 22.90;
