@@ -81,12 +81,22 @@ header .btn{min-height:42px;padding:0 20px;font-size:15px}
 .feat li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);color:var(--mute)}
 .feat b{display:block;color:var(--black)}
 .feat .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--black);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:13px;margin-top:2px}
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.price{background:var(--white);border-radius:16px;padding:26px;border:1px solid var(--line);position:relative}
-.price.best{border:2px solid var(--green)}
-.price.best::after{content:"Beliebt";position:absolute;top:-12px;right:18px;background:var(--green);color:var(--black);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
-.price .amt{font-weight:800;font-size:clamp(34px,4.6vw,44px);line-height:1;margin:8px 0;letter-spacing:-.03em}
-.price small{color:var(--mute);font-size:14px}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0;margin:0;padding:0}
+.prices legend{font-weight:600;font-size:15px;margin-bottom:12px;padding:0}
+.price{display:block;background:var(--white);border-radius:16px;padding:24px 24px 22px;border:1px solid var(--line);position:relative;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.price:hover{border-color:#bdbdb7}
+.price input{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.price .chk{position:absolute;top:20px;right:20px;width:24px;height:24px;border-radius:50%;border:1.5px solid #c4c4be;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.price .chk svg{width:14px;height:14px;opacity:0}
+.price:has(input:checked){border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:var(--green-soft)}
+.price:has(input:checked) .chk{background:var(--green);border-color:var(--green)}
+.price:has(input:checked) .chk svg{opacity:1}
+.price:has(input:focus-visible){outline:3px solid var(--green);outline-offset:3px}
+.price .badge{position:absolute;top:-11px;left:22px;background:var(--black);color:var(--white);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.price .amt{display:block;font-weight:800;font-size:clamp(30px,3.6vw,40px);line-height:1;margin:10px 0 8px;letter-spacing:-.03em;white-space:nowrap}
+.price .per{display:block;color:var(--green-ink);font-size:13px;font-weight:600;margin-bottom:6px}
+.price small{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+.price .name{font-weight:600;font-size:15px;color:var(--black)}
 .note{margin-top:20px;font-size:14px;color:var(--mute);border-left:3px solid var(--black);padding:2px 0 2px 14px}
 .box{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px;font-size:15px;color:var(--mute)}
 .box b{color:var(--black)}
@@ -238,19 +248,26 @@ footer .logo img{height:44px}
       </ul>
     </div>
     <div>
-      <div class="prices">
-        <div class="price">
-          <small>Einzeln</small>
-          <div class="amt">12,90 €</div>
+      <fieldset class="prices">
+        <legend>Wähle dein Paket</legend>
+        <label class="price">
+          <input type="radio" name="bundle" value="single" checked>
+          <span class="chk" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="name">Einzeln</span>
+          <span class="amt">12,90 €</span>
           <small>1 Reloop-Gurt</small>
-        </div>
-        <div class="price best">
-          <small>2er-Set</small>
-          <div class="amt">22,90 €</div>
+        </label>
+        <label class="price">
+          <input type="radio" name="bundle" value="set">
+          <span class="badge">Beliebt</span>
+          <span class="chk" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="name">2er-Set</span>
+          <span class="amt">22,90 €</span>
+          <span class="per">Du sparst 2,90 €</span>
           <small>Für vorne und hinten, oder zum Verschenken</small>
-        </div>
-      </div>
-      <a class="btn" href="#bestellen" style="margin-top:20px;width:100%">Jetzt bestellen</a>
+        </label>
+      </fieldset>
+      <a class="btn" id="buy" href="#bestellen" style="margin-top:20px;width:100%">Einzeln bestellen · 12,90 €</a>
       <div class="box"><b>Kein Online-Shop, keine Vorkasse.</b> Du schickst uns eine Anfrage, wir verabreden die Übergabe in Nürnberg, Erlangen oder an der Uni. Bezahlt wird bei Übergabe.</div>
       <p class="note">Für leichtes Gepäck im Kofferraum und auf dem Gepäckträger. Kein zertifiziertes Ladungssicherungsmittel. Nicht zum Klettern oder Heben.</p>
     </div>
@@ -367,6 +384,19 @@ footer .logo img{height:44px}
   const upd = () => { $("total").textContent = "Summe: " + eur(sum()); };
   ["single", "sets"].forEach(i => $(i).addEventListener("input", upd));
   upd();
+
+  const buy = $("buy");
+  const bundles = { single: ["Einzeln", 12.90, 1, 0], set: ["2er-Set", 22.90, 0, 1] };
+  const pick = () => bundles[document.querySelector('input[name="bundle"]:checked').value];
+  const showBuy = () => { const b = pick(); buy.textContent = b[0] + " bestellen · " + eur(b[1]); };
+  document.querySelectorAll('input[name="bundle"]').forEach(r => r.addEventListener("change", showBuy));
+  showBuy();
+  buy.addEventListener("click", () => {
+    const b = pick();
+    $("single").value = b[2];
+    $("sets").value = b[3];
+    upd();
+  });
 
   $("f").addEventListener("submit", e => {
     e.preventDefault();
