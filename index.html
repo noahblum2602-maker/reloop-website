@@ -4,155 +4,168 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reloop – Altes Gummi. Neuer Job.</title>
-<meta name="claude:search" content="One-Page-Website für Reloop, einen verstellbaren Spanngurt aus alten Fahrradschläuchen, ein Studentenprojekt im 5-Euro-Business der FAU. Besucher lesen, wie der Gurt entsteht, sehen Preise und Nachhaltigkeit und schicken eine Bestellanfrage. Gestaltet in Dunkelgrün, Kraftpapier-Braun und Gummischwarz, wie eine Landingpage eines kleinen Upcycling-Labels.">
+<meta name="claude:search" content="One-Page-Website für Reloop, einen verstellbaren Spanngurt aus alten Fahrradschläuchen, ein Studentenprojekt im 5-Euro-Business der FAU. Besucher lesen, wie der Gurt entsteht, sehen Preise und Nachhaltigkeit und schicken eine Bestellanfrage. Clean gestaltet in Schwarz und Weiß mit grünen Akzenten und dem Reloop-Logo.">
 <meta name="description" content="Reloop: Spanngurte für Kofferraum und Gepäckträger, handgemacht in Nürnberg aus alten Fahrradschläuchen. 12,90 € pro Gurt.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,800;62..125,900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---green:light-dark(#1f4a33,#173826);--green2:light-dark(#2b6646,#2b6646);
---kraft:#c69c6d;--kraft2:light-dark(#e3cba8,#3a2f22);
---rubber:#17171a;--off:light-dark(#f7f3ea,#121412);
---ink:light-dark(#17171a,#eeeae0);--mute:light-dark(#55534c,#b4b0a5);
---card:light-dark(#fffdf7,#1c1f1c);--line:light-dark(#e2d9c8,#2c302c);
---todo:#ffd84d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--black:#0a0a0a;--white:#fff;--gray:#f4f4f2;--line:#e4e4e0;--mute:#5c5c58;
+--green:#1fa45a;--green-ink:#137a40;--green-soft:#e8f6ee;--todo:#ffe14d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--off);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:900;line-height:1.05;margin:0 0 .5em}
-h1{font-size:clamp(40px,9vw,76px);letter-spacing:-.01em}
-h2{font-size:clamp(32px,5.5vw,52px)}
-h3{font-size:21px;font-weight:800;font-stretch:100%}
+body{margin:0;background:var(--white);color:var(--black);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .5em;letter-spacing:-.025em}
+h1{font-size:clamp(40px,7.5vw,72px)}
+h2{font-size:clamp(30px,4.6vw,46px)}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
 p{margin:0 0 1em;max-width:62ch}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-.todo{background:var(--todo);color:#17171a;font-weight:600;padding:.05em .4em;border-radius:4px;font-size:.92em;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--kraft);color:#17171a;font-weight:700;text-decoration:none;border:0;font:700 17px "Work Sans",sans-serif;cursor:pointer}
-.btn:hover{filter:brightness(1.07)}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-:focus-visible{outline:3px solid var(--todo);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin-bottom:16px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--green)}
+.dark .eyebrow{color:var(--green)}
+.todo{background:var(--todo);color:#111;font-weight:600;padding:.05em .4em;border-radius:3px;font-size:.9em;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--green);color:var(--black);text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:#25b866;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost:hover{background:rgba(127,127,127,.12)}
+.btn.black{background:var(--black);color:var(--white)}
+.btn.black:hover{background:#222}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 
 /* nav */
-header{position:sticky;top:0;z-index:10;background:var(--green);color:#f7f3ea}
-header .wrap{display:flex;align-items:center;gap:16px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 22px Archivo,sans-serif;font-stretch:125%;letter-spacing:.06em}
-.logo svg{width:34px;height:34px}
-nav{margin-left:auto;display:flex;gap:22px;overflow-x:auto}
-nav a{text-decoration:none;font-weight:500;white-space:nowrap;font-size:15px;opacity:.9}
-nav a:hover{opacity:1;text-decoration:underline}
-header .btn{min-height:42px;padding:0 18px;font-size:15px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:44px;width:auto;display:block}
+nav{margin-left:auto;display:flex;gap:28px;overflow-x:auto}
+nav a{text-decoration:none;font-weight:500;white-space:nowrap;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--black)}
+header .btn{min-height:42px;padding:0 20px;font-size:15px}
 @media(max-width:860px){nav{display:none}header .btn{margin-left:auto}}
 
 /* hero */
-.hero{background:var(--green);color:#f7f3ea;padding:40px 0 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
-.hero p.lead{font-size:clamp(18px,2.2vw,21px);opacity:.92}
-.hero .tag{display:inline-block;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:18px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
-.price-chip{font-weight:600;font-size:15px;opacity:.9}
-.hero-art{position:relative;aspect-ratio:1/1;max-height:560px;margin-bottom:-6px}
-.hero-art svg{width:100%;height:100%;display:block}
-.photo-note{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-art{max-width:440px;margin:0 auto -6px;width:100%}}
-.strip{background:var(--rubber);color:#f7f3ea;padding:16px 0;font:800 18px Archivo,sans-serif;font-stretch:110%;overflow:hidden}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 36px;justify-content:center;text-align:center}
+.hero{background:var(--black);color:var(--white);padding:88px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero p.lead{font-size:clamp(18px,2vw,20px);color:#c9c9c4}
+.hero h1 .g{color:var(--green)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:12px}
+.price-chip{font-weight:500;font-size:15px;color:#a8a8a3}
+.hero .claim{margin-top:36px;color:#8d8d88;font-size:15px}
+.hero-art{position:relative;display:grid;place-items:center;aspect-ratio:1/1;border-radius:24px;border:1px solid #232323;background:radial-gradient(circle at 50% 45%,#161616 0,#0a0a0a 70%)}
+.hero-art img{width:78%;height:auto}
+.photo-note{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);border:1px solid #333;color:#9a9a95;font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:820px){.hero{padding:56px 0 64px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.hero-art{max-width:460px;width:100%;margin:0 auto;aspect-ratio:4/3}.hero-art img{width:72%;margin-bottom:24px}}
+.strip{background:var(--black);color:var(--white);border-top:1px solid #222;padding:18px 0;font-weight:600;font-size:15px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:center;text-align:center}
+.strip span{display:inline-flex;align-items:center;gap:10px}
+.strip span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s;margin-top:32px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-.step .ic{width:64px;height:64px;border-radius:50%;background:var(--kraft2);display:grid;place-items:center;margin-bottom:16px}
-.step .ic svg{width:36px;height:36px}
-.step .n{font:900 15px Archivo,sans-serif;color:var(--green2);margin-bottom:4px}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--black)}
+.step{padding:28px 28px 8px 0}
+.step+.step{padding-left:28px;border-left:1px solid var(--line)}
+.step .n{font-weight:700;font-size:14px;color:var(--green-ink);margin-bottom:20px;font-variant-numeric:tabular-nums}
+.step p{color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.step,.step+.step{padding:24px 0 4px;border-left:0}.step+.step{border-top:1px solid var(--line)}}
 
 /* product */
-.product{background:var(--kraft2)}
-.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.feat{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:14px}
-.feat li{display:flex;gap:14px;align-items:flex-start}
-.feat b{display:block}
-.feat .dot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#f7f3ea;display:grid;place-items:center;font-weight:800;font-size:15px;margin-top:2px}
+.product{background:var(--gray)}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.feat{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:0}
+.feat li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);color:var(--mute)}
+.feat b{display:block;color:var(--black)}
+.feat .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--black);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:13px;margin-top:2px}
 .prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.price{background:var(--card);border-radius:18px;padding:24px;border:2px solid transparent}
-.price.best{border-color:var(--green)}
-.price .amt{font:900 clamp(36px,5vw,48px) Archivo,sans-serif;line-height:1;margin:6px 0}
+.price{background:var(--white);border-radius:16px;padding:26px;border:1px solid var(--line);position:relative}
+.price.best{border:2px solid var(--green)}
+.price.best::after{content:"Beliebt";position:absolute;top:-12px;right:18px;background:var(--green);color:var(--black);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.price .amt{font-weight:800;font-size:clamp(34px,4.6vw,44px);line-height:1;margin:8px 0;letter-spacing:-.03em}
 .price small{color:var(--mute);font-size:14px}
-.note{margin-top:20px;font-size:15px;color:var(--mute);border-left:4px solid var(--kraft);padding:4px 0 4px 14px}
-.box{background:var(--card);border-radius:18px;padding:22px;margin-top:16px;font-size:15px}
+.note{margin-top:20px;font-size:14px;color:var(--mute);border-left:3px solid var(--black);padding:2px 0 2px 14px}
+.box{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px;font-size:15px;color:var(--mute)}
+.box b{color:var(--black)}
 @media(max-width:860px){.prod{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.prices{grid-template-columns:minmax(0,1fr)}}
 
 /* sustainability */
-.eco{background:var(--green);color:#f7f3ea}
-.counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0 40px}
-.counter{background:rgba(255,255,255,.08);border-radius:18px;padding:26px}
-.counter .big{font:900 clamp(44px,8vw,72px) Archivo,sans-serif;line-height:1;margin-bottom:8px;color:var(--kraft)}
-.counter .big .todo{font-size:.4em;vertical-align:middle;font-family:"Work Sans",sans-serif}
-.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
-.points h3{color:var(--kraft)}
-.points p{opacity:.9;font-size:16px}
-.sdg{display:flex;gap:16px;align-items:center;margin-top:32px;background:rgba(0,0,0,.2);border-radius:18px;padding:20px}
-.sdg .badge{flex:none;width:64px;height:64px;border-radius:12px;background:#bf8b2e;color:#fff;display:grid;place-items:center;font:900 26px Archivo,sans-serif}
-.sdg p{margin:0}
+.dark{background:var(--black);color:var(--white)}
+.eco>.wrap>p{color:#c9c9c4}
+.counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:36px 0 48px}
+.counter{border:1px solid #262626;border-radius:16px;padding:28px;color:#a8a8a3}
+.counter .big{font-weight:800;font-size:clamp(44px,7vw,68px);line-height:1;margin-bottom:10px;color:var(--green);letter-spacing:-.03em}
+.counter .big .todo{font-size:.36em;vertical-align:middle;letter-spacing:0}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px}
+.points h3{color:var(--white);padding-top:16px;border-top:2px solid var(--green);display:inline-block}
+.points p{color:#a8a8a3;font-size:16px}
+.sdg{display:flex;gap:18px;align-items:center;margin-top:40px;border:1px solid #262626;border-radius:16px;padding:20px}
+.sdg .badge{flex:none;width:56px;height:56px;border-radius:12px;background:var(--green);color:var(--black);display:grid;place-items:center;font-weight:800;font-size:24px}
+.sdg p{margin:0;color:#c9c9c4}
 @media(max-width:520px){.counters{grid-template-columns:minmax(0,1fr)}}
 
 /* partner bands */
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.panel{border-radius:22px;padding:34px;display:flex;flex-direction:column;align-items:flex-start}
+.panel{border-radius:20px;padding:40px;display:flex;flex-direction:column;align-items:flex-start}
 .panel p{flex:1}
-.panel.shop{background:var(--rubber);color:#f7f3ea}
-.panel.biz{background:var(--kraft);color:#17171a}
-.panel.biz .btn{background:#17171a;color:#f7f3ea}
-@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.panel.shop{background:var(--black);color:var(--white)}
+.panel.shop p{color:#c9c9c4}
+.panel.biz{background:var(--white);border:1px solid var(--line)}
+.panel.biz p{color:var(--mute)}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.panel{padding:30px}}
 
 /* team */
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px}
 .member{text-align:center}
-.avatar{aspect-ratio:1;border-radius:50%;background:var(--kraft2);display:grid;place-items:center;font:900 32px Archivo,sans-serif;color:var(--green2);margin:0 auto 12px;width:min(160px,100%);border:3px dashed var(--kraft)}
-.member b{display:block;font-size:18px}
-.member span{color:var(--mute);font-size:15px}
-.mentor{margin-top:28px;text-align:center;color:var(--mute)}
+.avatar{aspect-ratio:1;border-radius:50%;background:var(--gray);display:grid;place-items:center;font-weight:700;font-size:28px;color:var(--black);margin:0 auto 14px;width:min(150px,100%);border:1px solid var(--line)}
+.member b{display:block;font-size:17px}
+.member span{color:var(--mute);font-size:14px}
+.mentor{margin:36px auto 0;text-align:center;color:var(--mute);font-size:15px}
 @media(max-width:760px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* order */
-.order{background:var(--kraft2)}
-.ord{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
-form{background:var(--card);border-radius:22px;padding:28px;display:grid;gap:18px}
-label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
-input,select,textarea{width:100%;font:16px "Work Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--off);color:var(--ink);min-height:48px}
+.order{background:var(--gray)}
+.ord{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
+form{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;gap:18px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #d4d4cf;background:var(--white);color:var(--black);min-height:48px}
+input:focus,textarea:focus{outline:0;border-color:var(--black);box-shadow:0 0 0 3px var(--green-soft)}
 textarea{min-height:90px;resize:vertical}
 fieldset{border:0;padding:0;margin:0}
 .radios{display:grid;gap:8px}
-.radios label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
-.radios input{width:20px;height:20px;min-height:0;accent-color:var(--green2)}
+.radios label{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px;margin:0;min-height:46px;padding:0 14px;border:1px solid #d4d4cf;border-radius:10px;cursor:pointer}
+.radios label:has(input:checked){border-color:var(--black);background:var(--green-soft)}
+.radios input{width:18px;height:18px;min-height:0;accent-color:var(--green-ink)}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.total{font-weight:700;font-size:18px}
-#out{display:none;background:var(--off);border-radius:12px;padding:16px;font-size:15px}
-#out pre{white-space:pre-wrap;font:14px/1.5 "Work Sans",sans-serif;margin:8px 0 12px}
-.contact-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.total{font-weight:700;font-size:18px;padding-top:6px;border-top:1px solid var(--line)}
+form .btn{background:var(--black);color:var(--white)}
+form .btn:hover{background:#222}
+#out{display:none;background:var(--gray);border-radius:10px;padding:16px;font-size:15px}
+#out pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:8px 0 12px}
+#out .btn.ghost{background:transparent;color:var(--black)}
+.contact-list{list-style:none;padding:0;margin:24px 0;display:grid;gap:14px}
 .contact-list li{display:flex;gap:12px;align-items:center}
-.contact-list svg{width:26px;height:26px;flex:none}
+.contact-list svg{width:22px;height:22px;flex:none;color:var(--green-ink)}
 @media(max-width:860px){.ord{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}form{padding:22px}}
 
-footer{background:var(--rubber);color:#d8d4ca;padding:40px 0;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer{background:var(--black);color:#a8a8a3;padding:48px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
 footer nav{display:flex;margin:0;gap:20px}
-footer .logo{color:#f7f3ea}
+footer nav a{color:#c9c9c4}
+footer .logo img{height:44px}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Reloop Startseite">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 26c0-9 6-16 13-16s11 5 11 10-4 9-9 9-8-3-8-7 3-6 6-6" fill="none" stroke="#c69c6d" stroke-width="4.5" stroke-linecap="round"/></svg>
-      RELOOP
-    </a>
+    <a class="logo" href="#top" aria-label="Reloop Startseite"><img src="assets/logo-black.png" alt="Reloop" width="93" height="44"></a>
     <nav aria-label="Hauptnavigation">
       <a href="#so-gehts">So geht's</a>
       <a href="#produkt">Produkt</a>
@@ -168,35 +181,18 @@ footer .logo{color:#f7f3ea}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="tag">Handgemacht in Nürnberg · aus alten Fahrradschläuchen</span>
-      <h1>Altes Gummi. Neuer Job.</h1>
+      <span class="eyebrow">Handgemacht in Nürnberg</span>
+      <h1>Altes Gummi.<br><span class="g">Neuer Job.</span></h1>
       <p class="lead">Reloop macht aus kaputten Fahrradschläuchen verstellbare Spanngurte, die deine Einkäufe im Kofferraum und dein Gepäck auf dem Gepäckträger festhalten. Aus Müll wird ein Alltagsding.</p>
       <div class="cta">
         <a class="btn" href="#bestellen">Jetzt bestellen</a>
         <span class="price-chip">ab 12,90 € · jeder Gurt ein Unikat</span>
       </div>
-      <p style="margin-top:28px;opacity:.75;font-size:15px">Die Luft ist raus. Das Potenzial nicht.</p>
+      <p class="claim">Die Luft ist raus. Das Potenzial nicht.</p>
     </div>
     <div class="hero-art">
-      <!-- Platzhalter-Illustration: später durch echtes Produktfoto ersetzen -->
-      <svg viewBox="0 0 500 500" role="img" aria-label="Illustration: Spanngurt aus Fahrradschlauch mit Schnalle, D-Ringen und Karabinern">
-        <circle cx="250" cy="260" r="215" fill="#2b6646"/>
-        <rect x="70" y="300" width="360" height="150" rx="14" fill="#c69c6d"/>
-        <path d="M70 330h360" stroke="#a87e51" stroke-width="3"/>
-        <text x="250" y="400" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="40" fill="#8a6440" letter-spacing="6">RELOOP</text>
-        <path d="M110 190 C 160 120, 340 120, 390 190" fill="none" stroke="#17171a" stroke-width="34" stroke-linecap="round"/>
-        <path d="M110 190 C 160 120, 340 120, 390 190" fill="none" stroke="#2a2a2e" stroke-width="22" stroke-linecap="round" stroke-dasharray="2 14"/>
-        <text font-family="Work Sans,sans-serif" font-size="11" fill="#6b6b70" font-weight="600"><textPath href="#tp" startOffset="20%">28-622 · 700x25C · MAX 6 BAR</textPath></text>
-        <path id="tp" d="M110 194 C 160 124, 340 124, 390 194" fill="none"/>
-        <rect x="222" y="124" width="56" height="40" rx="6" fill="none" stroke="#c9ccd1" stroke-width="7"/>
-        <path d="M241 124v40M259 124v40" stroke="#c9ccd1" stroke-width="6"/>
-        <path d="M110 190 l-6 52" stroke="#17171a" stroke-width="30" stroke-linecap="round"/>
-        <path d="M390 190 l6 52" stroke="#17171a" stroke-width="30" stroke-linecap="round"/>
-        <path d="M88 252 q16 26 32 0" fill="none" stroke="#c9ccd1" stroke-width="7" stroke-linecap="round"/>
-        <path d="M380 252 q16 26 32 0" fill="none" stroke="#c9ccd1" stroke-width="7" stroke-linecap="round"/>
-        <rect x="88" y="268" width="34" height="58" rx="17" fill="none" stroke="#e0a43a" stroke-width="7"/>
-        <rect x="379" y="268" width="34" height="58" rx="17" fill="none" stroke="#e0a43a" stroke-width="7"/>
-      </svg>
+      <!-- Bis das Produktfoto da ist, steht hier das Logo -->
+      <img src="assets/logo-white.png" alt="Reloop-Logo: Schriftzug mit Fahrrad und Unendlichkeitsschleife" width="1166" height="551">
       <span class="photo-note">[TODO Produktfoto]</span>
     </div>
   </div>
@@ -205,24 +201,22 @@ footer .logo{color:#f7f3ea}
 
 <section id="so-gehts">
   <div class="wrap">
+    <span class="eyebrow">So geht's</span>
     <h2>So funktioniert's</h2>
     <p>Dieser Schlauch hatte ein erstes Leben. Wir geben ihm ein zweites, in drei Schritten.</p>
     <div class="steps">
       <div class="step">
-        <div class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#17171a" stroke-width="5"/><path d="M20 3v6" stroke="#1f4a33" stroke-width="3"/></svg></div>
-        <div class="n">Schritt 1</div>
+        <div class="n">01</div>
         <h3>Schlauch sammeln</h3>
         <p>Fahrradläden und Werkstätten in Nürnberg geben uns ihre kaputten Schläuche, statt sie wegzuwerfen.</p>
       </div>
       <div class="step">
-        <div class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 28h28" stroke="#17171a" stroke-width="6" stroke-linecap="round"/><rect x="15" y="22" width="10" height="12" rx="2" fill="none" stroke="#1f4a33" stroke-width="3"/><path d="M12 8l3 6M20 6v7M28 8l-3 6" stroke="#c69c6d" stroke-width="3" stroke-linecap="round"/></svg></div>
-        <div class="n">Schritt 2</div>
+        <div class="n">02</div>
         <h3>Reinigen &amp; umbauen</h3>
         <p>Gründlich putzen, Ventil raus, Schnalle, D-Ringe und Karabiner dran. Alles von Hand in Nürnberg.</p>
       </div>
       <div class="step">
-        <div class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="18" width="28" height="16" rx="3" fill="#c69c6d"/><path d="M4 20c6-8 26-8 32 0" fill="none" stroke="#17171a" stroke-width="5" stroke-linecap="round"/></svg></div>
-        <div class="n">Schritt 3</div>
+        <div class="n">03</div>
         <h3>Hält deinen Kofferraum in Ordnung</h3>
         <p>Einkäufe, Kisten und Taschen bleiben da, wo du sie hingestellt hast. Auch auf dem Gepäckträger.</p>
       </div>
@@ -233,6 +227,7 @@ footer .logo{color:#f7f3ea}
 <section class="product" id="produkt">
   <div class="wrap prod">
     <div>
+      <span class="eyebrow">Produkt</span>
       <h2>Das Produkt</h2>
       <p>Ein ganzer Fahrradschlauch, ein bisschen Metall, null Schnickschnack.</p>
       <ul class="feat">
@@ -263,8 +258,9 @@ footer .logo{color:#f7f3ea}
   </div>
 </section>
 
-<section class="eco" id="nachhaltig">
+<section class="eco dark" id="nachhaltig">
   <div class="wrap">
+    <span class="eyebrow">Nachhaltigkeit</span>
     <h2>Warum Reloop?</h2>
     <p>Kaputte Fahrradschläuche landen im Müll, obwohl das Gummi noch stabil und elastisch ist. Aus Platten wird Ordnung.</p>
     <div class="counters">
@@ -294,13 +290,14 @@ footer .logo{color:#f7f3ea}
     <div class="panel biz">
       <h2>Für Unternehmen</h2>
       <p>Reloop-Gurte als nachhaltiges Werbegeschenk, auf Wunsch mit eurem Firmenlogo. Für Kunden, Mitarbeitende oder Events. Schreibt uns, wir machen euch ein Angebot.</p>
-      <a class="btn" href="#kontakt">Anfrage per Mail</a>
+      <a class="btn black" href="#kontakt">Anfrage per Mail</a>
     </div>
   </div>
 </section>
 
-<section id="team" style="padding-top:24px">
+<section id="team" style="padding-top:0">
   <div class="wrap">
+    <span class="eyebrow">Team</span>
     <h2>Das Team</h2>
     <p>Wir sind Studierende der FAU Erlangen-Nürnberg. Reloop ist ein Projekt im Gründungswettbewerb 5-Euro-Business, gestartet mit genau 5 € Kapital.</p>
     <div class="team">
@@ -316,6 +313,7 @@ footer .logo{color:#f7f3ea}
 <section class="order" id="bestellen">
   <div class="wrap ord">
     <div id="kontakt">
+      <span class="eyebrow">Bestellen</span>
       <h2>Bestellen &amp; Kontakt</h2>
       <p>Füll das Formular aus, wir melden uns und verabreden die Übergabe. Bezahlung bar oder per Überweisung bei Übergabe.</p>
       <ul class="contact-list">
@@ -349,7 +347,7 @@ footer .logo{color:#f7f3ea}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top">RELOOP</a>
+    <a class="logo" href="#top" aria-label="Reloop nach oben"><img src="assets/logo-white.png" alt="Reloop" width="93" height="44"></a>
     <div>Kleinunternehmer gem. § 19 UStG, daher keine Umsatzsteuer ausgewiesen.<br>Ein Studierendenprojekt im 5-Euro-Business der FAU Erlangen-Nürnberg.</div>
     <nav aria-label="Rechtliches">
       <a href="#impressum">Impressum <span class="todo">[TODO]</span></a>
